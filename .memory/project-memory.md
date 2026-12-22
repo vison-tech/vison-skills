@@ -4,6 +4,7 @@ Updated: 2026-12-22
 
 ## Current state
 - Codex and Claude Code enter the repository workflow through [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md). The [workflow](../project-workflow/SKILL.md) selects a phase from the task, artifacts, and verified state.
+- New repositories are bootstrapped by `project-memory` ([bootstrap guide](../project-memory/references/bootstrap.md)): it generates a marked entry block in `AGENTS.md`, a `CLAUDE.md` that imports it, and `.memory/`. Skills are never copied into target repositories.
 - The local Matt Pocock guides are based on upstream commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`. See the [usage and upstream notes](../README.md).
 
 ## Architecture and conventions
@@ -12,6 +13,7 @@ Updated: 2026-12-22
 
 ## Decisions
 - Keep project status in memory and implementation lookup in the index. In parallel work, each worker reports verified findings and the integrator writes the shared files after combined verification.
+- Skills are installed by skillshare; target repositories reference them by name through the generated `AGENTS.md` entry block instead of bundling copies — 2026-12-22.
 - Use the repository's existing tracker. When one is absent and artifacts are needed, use `.scratch/<feature>/` for the spec and tickets.
 
 ## Commands and verification

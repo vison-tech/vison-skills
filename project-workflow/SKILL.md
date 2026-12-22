@@ -1,13 +1,13 @@
 ---
 name: project-workflow
-description: Route repository feature work, bug fixes, and reviews through the relevant Matt Pocock engineering skills using shared project memory, existing specs, tickets, diffs, and verification to start or resume at the right phase.
+description: Initialize a repository for shared agent work and route repository feature work, bug fixes, and reviews through the relevant Matt Pocock engineering skills using shared project memory, existing specs, tickets, diffs, and verification to start or resume at the right phase.
 ---
 
 # Project Workflow
 
 ## Start or resume
 
-1. Read [Project Memory](../project-memory/SKILL.md) or the installed `project-memory` skill. Load the project's shared memory and use its index to find the relevant code, tests, and decisions. When the companion skill is unavailable, read `.memory/project-memory.md` and consult `.memory/project-index.md` directly when present.
+1. Read [Project Memory](../project-memory/SKILL.md) or the installed `project-memory` skill. Load the project's shared memory and use its index to find the relevant code, tests, and decisions. When the companion skill is unavailable, read `.memory/project-memory.md` and consult `.memory/project-index.md` directly when present. If the repository has no shared entry block in `AGENTS.md` or no memory yet, run the companion's repository bootstrap first; never copy skill directories into the repository.
 2. Identify the requested deliverable and any boundary the user set, such as design only, implement a named ticket, or review an existing diff. Read the relevant artifacts in the current checkout or tracker. An artifact counts as complete only if it matches the current task and its contents or verification support that conclusion.
 3. Start with the first applicable unfinished phase below. Read its linked guide and any dependencies it calls for. After it completes, follow the next step within the request. Carry forward completed phases and revisit one when new evidence invalidates its output.
 
