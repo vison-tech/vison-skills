@@ -16,6 +16,8 @@ Updated: 2026-12-22
 - Skills are installed by skillshare; target repositories reference them by name through the generated `AGENTS.md` entry block instead of bundling copies — 2026-12-22.
 - Use the repository's existing tracker. When one is absent and artifacts are needed, use `.scratch/<feature>/` for the spec and tickets.
 
+- Codex reads user skills from `~/.agents/skills`, which skillshare's `universal` target manages, so Codex needs no separate `codex` target (doctor flags a duplicate route). `~/.codex/skills` holds only Codex's `.system` skills; cc-switch no longer manages skills — 2026-12-22.
+
 ## Commands and verification
 - The bundled `quick_validate.py` passed for both skills with cached PyYAML on the module search path. Relative workflow links and the diagnosis template's Bash syntax passed checks.
 - `codex debug prompt-input` confirmed the repository entry is included in Codex context. The Claude import path resolves.
