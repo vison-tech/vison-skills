@@ -10,12 +10,13 @@ normal engineering work. This is a prompt-level workflow, not a background
 filesystem watcher: make the read/update actions explicitly during relevant
 tasks.
 
-## Execution priority
+## Shared context
 
-This skill should execute **first** in the skill chain, before other skills like
-`requirements-clarifier`, `ui-design`, or `github-code-research`. Always load
-existing project memory at the start of a new task to provide context for
-subsequent clarification and implementation steps.
+Load existing project memory before selecting or resuming a phase of an
+engineering task. Use it with [Project Workflow](../project-workflow/SKILL.md)
+when that companion is available, or apply this skill on its own to maintain
+repository context. Follow the same memory and index paths across agents and
+sessions.
 
 ## Memory location
 
@@ -85,9 +86,8 @@ load only notes relevant to the task; keep source code in the source files.
    Treat indexed bug causes as historical context, not proof of the current cause.
 3. If an entry is missing, stale, or insufficient, search the likely module
    first using `rg` and inspect the related call chain. Widen the search only
-   as needed. Once the implementation is located, add or repair its index entry
-   before continuing the change; record only verified findings and label open
-   questions. A missing index entry must not block the actual task.
+   as needed. Once the implementation is located, capture verified paths and
+   findings for the next update. A missing index entry must not block the task.
 4. After the change or fix, update the affected entries with the resulting
    behavior, confirmed root cause when applicable, and regression test or
    verification command and observed result. Remove obsolete paths and findings.
@@ -126,14 +126,16 @@ Updated: YYYY-MM-DD
 - The smallest useful follow-up actions.
 ```
 
-Record facts that will remain useful across sessions: completed work, current
+Record facts that will remain useful across sessions, including completed work, current
 implementation status, key design decisions, dependency or schema changes,
 verification results, known blockers, and explicit next steps. Mark uncertain
 items as hypotheses or questions instead of presenting them as facts.
+Link to tickets, specs, glossary entries, and ADRs when they hold the details.
 
 ## When to update
 
-Update the memory in the same task after a meaningful change, such as:
+When repository edits are in scope, update the memory in the same task after a
+meaningful change, such as:
 
 - changing architecture, public APIs, data models, dependencies, or scripts;
 - discovering the cause of a bug or a reliable workaround;
@@ -146,6 +148,12 @@ with a session transcript. Remove stale statements and keep “Next steps” hon
 Update the affected index entries in the same task when files, symbols,
 responsibilities, or call paths change. Keep detailed lookup information in
 the index and concise project status in memory; avoid duplicating both.
+
+For sequential work, the executor writes back after verification. For parallel
+work, each worker reads the memory and index from its own checkout and hands
+back verified findings with the change, baseline or commit, checks, and
+blockers. The integrator re-reads and updates the shared files after verifying
+the combined result.
 
 ## Safety and scope
 
