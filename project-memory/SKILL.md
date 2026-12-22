@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Maintain concise project-local memory and a reusable code index so later sessions can recover context and locate implementation without repeatedly scanning the repository. Use during coding, debugging, reviews, and project planning; do not create memory for one-off non-project questions.
+description: Maintain concise project-local memory and a reusable code index so later sessions can recover context and locate implementation without repeatedly scanning the repository. Use during coding, debugging, reviews, and project planning, and to initialize a new repository with shared agent entry files (AGENTS.md, CLAUDE.md) and memory; do not create memory for one-off non-project questions.
 ---
 
 # Project Memory
@@ -30,6 +30,17 @@ If neither exists, create `.memory/project-memory.md` only when the project is
 under version control or the user has clearly asked for project memory. Do not
 create a memory file in a general notes folder for a repository task.
 
+## Bootstrap a repository
+
+When the user asks to initialize the project, or a relevant task starts in a
+version-controlled repository whose `AGENTS.md` lacks the shared entry block or
+whose memory is missing, follow [Repository Bootstrap](references/bootstrap.md)
+before continuing. It generates `AGENTS.md` and a `CLAUDE.md` that imports it,
+so every agent reads the same instructions, and creates the memory and index,
+or refreshes them against the current repository when they already exist.
+Skills stay in the user's skill manager; never copy skill directories into the
+repository.
+
 ## At the start of a relevant task
 
 Read the memory file before planning or changing code. Treat it as context, not
@@ -37,8 +48,8 @@ ground truth: verify important claims against the working tree, configuration,
 tests, and recent history. Also inspect `git status` when available so the
 memory does not cause unrelated user changes to be overwritten.
 
-If the file is missing, continue normally and create it after the first
-meaningful project change or when the user asks for a status snapshot.
+If the file is missing, bootstrap the repository as described above, then
+continue with the task.
 
 ## Initialize the project index
 

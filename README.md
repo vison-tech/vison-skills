@@ -12,7 +12,13 @@
 
 用 [项目入口](AGENTS.md) 和 [Claude Code 入口](CLAUDE.md) 接入。[阶段选择](project-workflow/SKILL.md) 根据当前任务、规格、工单、diff 和验证结果选技能。[项目记忆](project-memory/SKILL.md) 维护 `.memory/project-memory.md` 和 `.memory/project-index.md`。并行时各 agent 在自己的 worktree 读取同一基线，集成者在整体验证后统一写回。
 
-迁到别的仓库时，把 `project-workflow/` 和 `project-memory/` 复制到仓库根目录，再把本仓库 `AGENTS.md` 的工作流段落合入目标仓库的项目指令。Claude Code 可在目标仓库的 `CLAUDE.md` 引用 `@AGENTS.md`。工作流在 agent 会话内运行。跨会话接手时，提供工单号或规格路径。
+skill 本身由 skillshare 统一安装到各个 agent，不复制进项目。新项目只要在 git 仓库里打开 agent，说「初始化这个项目」，或者直接开始一个开发任务，`project-memory` 会按 [仓库初始化](project-memory/references/bootstrap.md) 自动生成入口文件和记忆：
+
+- `AGENTS.md`：写入带 `project-workflow:start` / `project-workflow:end` 标记的通用入口段，让 agent 使用已安装的 `project-workflow` 和 `project-memory`。已有 `AGENTS.md` 时只在末尾追加这一段，不动原内容。
+- `CLAUDE.md`：只含 `@AGENTS.md`，让 Claude Code 读到同一份规则。已有 `CLAUDE.md` 时只在首行补上这一行。
+- `.memory/project-memory.md` 和 `.memory/project-index.md`：没有时立即创建，空项目的索引标为未覆盖。已经有时按当前仓库更新：核对已有条目，修正或删掉过时的事实和路径，补上还没收录的模块，更新覆盖范围和日期，仍然有效的决定和笔记保留。
+
+初始化可以重复执行：入口文件已经齐全时不再改动，记忆和索引每次都会按当前仓库更新。它不会提交、推送或修改 `.gitignore`。Claude Code 自带的 `/init` 是另一回事，它只生成 Claude 专用的 `CLAUDE.md`，这里不要用它。工作流在 agent 会话内运行。跨会话接手时，提供工单号或规格路径。
 
 工单沿用项目已有设置。没有设置时，多阶段任务用 `.scratch/<feature>/spec.md` 和 `.scratch/<feature>/issues/` 保存本地规格和工单。对外发布以及 Git 提交按任务授权执行。
 
