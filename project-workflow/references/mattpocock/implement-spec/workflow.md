@@ -5,7 +5,7 @@ Read the spec and its tickets. Resolve the dependency references and distinguish
 ## Work from the ready tickets
 
 - Use [implement](../implement/workflow.md) for each ticket whose dependencies are satisfied. In a single-agent run, take one ready ticket at a time and re-evaluate the remaining tickets after verifying each result.
-- When working in parallel, the integrator gives each worker a ready ticket, its acceptance criteria, the baseline commit, and links to the spec, memory, index, and applicable ADRs. Use a separate worktree for each writer. Workers return the change or commit, actual verification results, blockers, and any durable findings.
+- When working in parallel, the integrator gives each worker a ready ticket, its acceptance criteria, the baseline commit, and links to the spec and applicable ADRs, plus the absolute paths of the memory and index in the integration checkout, which worktrees do not contain. Use a separate worktree for each writer. Workers return the change or commit, actual verification results, blockers, and any durable findings.
 - Verify and integrate each result before treating its dependent tickets as ready. Preserve unrelated working-tree changes. Keep ticket status in the configured tracker or local ticket file when authorized.
 
 ## Verify the combined result

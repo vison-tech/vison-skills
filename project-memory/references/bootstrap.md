@@ -45,8 +45,12 @@ refreshed against the current repository.
      still-valid decisions, findings, and user-written notes, and follow the
      update rules in the skill rather than rewriting the files wholesale.
    - Add the memory-to-index link when it is missing.
-4. **Report** which files were created or changed. Do not commit, push, or edit
-   `.gitignore` unless the user asks.
+   - Keep memory out of Git as described in the skill: add the memory paths to
+     `.git/info/exclude` when they are not ignored yet, and untrack them with
+     `git rm -r --cached` when they are already tracked.
+4. **Report** which files were created or changed, and whether memory had to be
+   untracked. Do not commit, push, or edit `.gitignore` unless the user asks.
+   `AGENTS.md` and `CLAUDE.md` are meant to be committed; memory never is.
 
 ## Entry block
 
