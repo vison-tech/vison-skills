@@ -30,6 +30,24 @@ If neither exists, create `.memory/project-memory.md` only when the project is
 under version control or the user has clearly asked for project memory. Do not
 create a memory file in a general notes folder for a repository task.
 
+## Keep memory out of version control
+
+Project memory is local working context for the agents on this machine. Never
+stage, commit, or push it, in any repository.
+
+- When creating or reading memory in a Git repository, make sure the memory
+  paths (`.memory/`, or `PROJECT_MEMORY.md` and `PROJECT_INDEX.md`) are ignored.
+  If `git check-ignore` reports they are not, append them to
+  `.git/info/exclude`. That file is local to the clone, so no tracked file
+  changes. In a worktree, use the exclude file of the common Git directory
+  (`git rev-parse --git-common-dir`).
+- If memory files are already tracked, run `git rm -r --cached` on them so the
+  files stay on disk but leave the index, and tell the user that this removal
+  still needs a commit. It does not remove them from earlier history.
+- Add the memory paths to the repository's `.gitignore` instead of the local
+  exclude file only when the user asks or the repository already ignores agent
+  files there.
+
 ## Bootstrap a repository
 
 When the user asks to initialize the project, or a relevant task starts in a
@@ -161,10 +179,12 @@ responsibilities, or call paths change. Keep detailed lookup information in
 the index and concise project status in memory; avoid duplicating both.
 
 For sequential work, the executor writes back after verification. For parallel
-work, each worker reads the memory and index from its own checkout and hands
-back verified findings with the change, baseline or commit, checks, and
-blockers. The integrator re-reads and updates the shared files after verifying
-the combined result.
+work, memory is untracked, so a new worktree does not contain it: the
+integrator passes each worker the absolute paths of the memory and index in the
+integration checkout. Workers read them there without writing, and hand back
+verified findings with the change, baseline or commit, checks, and blockers.
+The integrator re-reads and updates the shared files after verifying the
+combined result.
 
 ## Safety and scope
 
@@ -173,9 +193,9 @@ the combined result.
   configuration requirement without its value.
 - Do not claim tests, builds, deployments, or external actions succeeded unless
   they were actually observed. Include failures and relevant error summaries.
-- Do not modify `.gitignore`, commit the memory file, or change repository
-  history unless the user asks. Follow existing repository conventions when
-  they already define whether `.codex` files are tracked.
+- Never commit or push memory files. Do not modify `.gitignore` or rewrite
+  repository history unless the user asks; ignore memory through
+  `.git/info/exclude` as described above.
 - If the repository has no writable location for memory, report that limitation
   and provide the proposed snapshot in the response instead of inventing a
   hidden store.
