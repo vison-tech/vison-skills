@@ -1,18 +1,18 @@
 # Project Index
 
-Updated: 2026-09-28
-Coverage: Top-level skill inventory inspected; project-memory instructions read and updated. Other skill internals remain unmapped.
+Updated: 2026-12-22
+Coverage: Repository entries, shared memory, and the workflow bundle inspected. Skillshare internals remain unmapped.
 
 ## Module map
 | Area | Responsibility | Entry paths / key symbols | Related tests / configuration |
 | --- | --- | --- | --- |
-| Project memory | Cross-session context and reusable code lookup | project-memory/SKILL.md | project-memory/agents/agent.yaml |
-| Requirements | Requirement clarification | requirements-clarifier/SKILL.md | requirements-clarifier/agents/agent.yaml |
-| GitHub research | Research reusable implementations | github-code-research/SKILL.md | github-code-research/agents/agent.yaml |
-| UI design | UI design guidance | ui-design/SKILL.md | ui-design/agents/agent.yaml |
-| Skillshare | Skillshare management guidance | skillshare/SKILL.md | Not inspected |
+| Project memory | Cross-session context, code lookup, and verified writeback | project-memory/SKILL.md | project-memory/agents/agent.yaml |
+| Project workflow | Select and advance engineering phases from repository evidence | AGENTS.md, CLAUDE.md, project-workflow/SKILL.md | project-workflow/agents/openai.yaml |
+| Stage guides | Matt Pocock's adapted engineering guides and supporting references | project-workflow/references/mattpocock/ | README.md, project-workflow/references/mattpocock/LICENSE |
+| Skillshare | Upstream skillshare CLI guidance, installed from runkids/skillshare | skillshare/SKILL.md, skillshare/references/ | .metadata.json (upstream commit and file hashes) |
 
 ## Task and bug lookup
 | Feature / symptom / search terms | Implementation paths / symbols | Related flow / tests | Findings / verification |
 | --- | --- | --- | --- |
-| Memory init, project index, lookup, bug history | project-memory/SKILL.md: Initialize the project index; Locate before changing logic or fixing bugs | Memory location; When to update | Initialize module map, lookup first, targeted discovery on misses, repair stale entries; reviewed 2026-09-28. No executable runtime. |
+| Memory initialization, lookup, and handoff | project-memory/SKILL.md | Memory location, index initialization, and update rules | Read before choosing a phase and update verified facts after work. The integrator owns shared writeback during parallel work. |
+| Phase selection, ready ticket, bug, review, and resume | project-workflow/SKILL.md | AGENTS.md, CLAUDE.md, linked stage guides | Resolve local guides without a plugin dependency. Codex prompt input and guide links checked on 2026-12-22. |

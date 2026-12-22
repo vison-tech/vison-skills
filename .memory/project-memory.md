@@ -1,24 +1,25 @@
 # Project Memory
 
-Updated: 2026-09-28
+Updated: 2026-12-22
 
 ## Current state
-- Updated project-memory to initialize and incrementally maintain a project index, with lookup before logic changes and bug fixes.
+- Codex and Claude Code enter the repository workflow through [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md). The [workflow](../project-workflow/SKILL.md) selects a phase from the task, artifacts, and verified state.
+- The local Matt Pocock guides are based on upstream commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`. See the [usage and upstream notes](../README.md).
 
 ## Architecture and conventions
 - This repository stores reusable skills in named directories containing SKILL.md and optional agents metadata.
 - Project index: [Project Index](project-index.md).
-- Codex's installed project-memory symlink points to /Users/vison/.config/skillshare/skills/project-memory, a separate copy from this repository.
 
 ## Decisions
-- Keep project status in memory and implementation lookup in a separate index; initialize a module map once, then enrich affected entries as tasks proceed — 2026-09-28.
+- Keep project status in memory and implementation lookup in the index. In parallel work, each worker reports verified findings and the integrator writes the shared files after combined verification.
+- Use the repository's existing tracker. When one is absent and artifacts are needed, use `.scratch/<feature>/` for the spec and tickets.
 
 ## Commands and verification
-- `git diff --check` passed after the skill edit.
-- Bundled `quick_validate.py project-memory` could not run: system Python lacks PyYAML.
+- The bundled `quick_validate.py` passed for both skills with cached PyYAML on the module search path. Relative workflow links and the diagnosis template's Bash syntax passed checks.
+- `codex debug prompt-input` confirmed the repository entry is included in Codex context. The Claude import path resolves.
 
 ## Blockers and risks
-- Installed copies can diverge from repository sources; verify synchronization when editing skills.
+- Local skills are managed by skillshare: its source `~/.config/skillshare/skills` is a clone of this repository's GitHub remote, so commit and push here, then `skillshare pull` to update the source and every target. The repository workflow loads its bundled guides by relative path.
 
 ## Next steps
-- Observe index reuse in subsequent project tasks and refine only when actual gaps appear.
+- Observe phase selection and handoffs in subsequent engineering tasks.

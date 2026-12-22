@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Workflow"
+  short_description: "Choose the next engineering phase from project state"
+  default_prompt: "Use $project-workflow to pick up this repository task at its current phase and carry it through verification."
